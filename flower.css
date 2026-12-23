@@ -1,0 +1,592 @@
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main page */
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        #080719,
+        #17102e,
+        #291638
+    );
+
+    font-family: Georgia, serif;
+    color: white;
+}
+
+/* Garden container */
+.garden {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    font-size: 38px;
+    color: #ffb6d5;
+    letter-spacing: 4px;
+
+    text-shadow: 0 0 15px #ff69b4;
+}
+
+.subtitle {
+    color: #c9b4d8;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* Flower area */
+.flower {
+    position: relative;
+    width: 300px;
+    height: 350px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Footer */
+footer {
+    position: absolute;
+    bottom: 20px;
+    color: #c9a9ce;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.message {
+    color: #ffb6d5;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* Flower stem */
+.stem {
+    position: absolute;
+    bottom: 0;
+
+    width: 8px;
+    height: 0;
+
+    background: linear-gradient(
+        to right,
+        #174d35,
+        #58c77a
+    );
+
+    border-radius: 10px;
+
+    animation: growStem 3s ease-out forwards;
+}
+
+/* Stem growing animation */
+@keyframes growStem {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: 180px;
+    }
+}
+
+/* Leaves */
+.leaf {
+    position: absolute;
+
+    width: 55px;
+    height: 28px;
+
+    background: linear-gradient(
+        135deg,
+        #70db91,
+        #147a49
+    );
+
+    opacity: 0;
+
+    border-radius: 100% 0 100% 0;
+}
+
+/* Left leaf */
+.leaf-left {
+    left: -50px;
+    bottom: 55px;
+
+    transform-origin: right center;
+
+    animation: growLeft 2s ease-out 2.5s forwards;
+}
+
+/* Right leaf */
+.leaf-right {
+    right: -50px;
+    bottom: 100px;
+
+    transform-origin: left center;
+
+    animation: growRight 2s ease-out 2.8s forwards;
+}
+
+/* Leaf animations */
+@keyframes growLeft {
+    from {
+        opacity: 0;
+        transform: rotate(-50deg) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+@keyframes growRight {
+    from {
+        opacity: 0;
+        transform: rotate(50deg) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* Petal container */
+.petals {
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    bottom: 160px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Individual petals */
+.petal {
+    position: absolute;
+
+    width: 48px;
+    height: 75px;
+
+    background: linear-gradient(
+        to top,
+        #e84393,
+        #ffb6d5,
+        #ffe1ed
+    );
+
+    border-radius: 50% 50% 45% 45%;
+
+    transform-origin: center bottom;
+
+    opacity: 0;
+
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+
+    animation: bloom 2s ease-out 3s forwards;
+}
+
+/* Arrange the petals */
+.petal-1 {
+    transform: rotate(0deg) translateY(-25px);
+}
+
+.petal-2 {
+    transform: rotate(45deg) translateY(-25px);
+}
+
+.petal-3 {
+    transform: rotate(90deg) translateY(-25px);
+}
+
+.petal-4 {
+    transform: rotate(135deg) translateY(-25px);
+}
+
+.petal-5 {
+    transform: rotate(180deg) translateY(-25px);
+}
+
+.petal-6 {
+    transform: rotate(225deg) translateY(-25px);
+}
+
+.petal-7 {
+    transform: rotate(270deg) translateY(-25px);
+}
+
+.petal-8 {
+    transform: rotate(315deg) translateY(-25px);
+}
+
+/* Bloom animation */
+@keyframes bloom {
+    from {
+        opacity: 0;
+        scale: 0;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* Flower centre */
+.flower-center {
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    background: radial-gradient(
+        circle,
+        #fff6a5,
+        #ffc857,
+        #e99b28
+    );
+
+    border-radius: 50%;
+
+    z-index: 10;
+
+    box-shadow:
+        0 0 10px #ffd166,
+        0 0 25px #ffb703;
+
+    opacity: 0;
+
+    animation: appear 1s ease 4.5s forwards;
+}
+
+/* Centre appearing */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Magical glowing stars */
+.garden::before,
+.garden::after {
+    content: "✦  ·  ✧  ·  ✦  ·  ✧";
+
+    position: absolute;
+
+    color: #ffe1f0;
+    font-size: 20px;
+
+    letter-spacing: 20px;
+
+    opacity: 0.7;
+
+    animation: sparkle 3s ease-in-out infinite alternate;
+}
+
+.garden::before {
+    top: 20%;
+    left: 5%;
+}
+
+.garden::after {
+    right: 5%;
+    bottom: 25%;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.2;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: translateY(-15px);
+    }
+}
+
+/* Flower stem */
+.stem {
+    position: absolute;
+    bottom: 0;
+
+    width: 8px;
+    height: 0;
+
+    background: linear-gradient(
+        to right,
+        #174d35,
+        #58c77a
+    );
+
+    border-radius: 10px;
+
+    animation: growStem 3s ease-out forwards;
+}
+
+/* Stem growing animation */
+@keyframes growStem {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: 180px;
+    }
+}
+
+/* Leaves */
+.leaf {
+    position: absolute;
+
+    width: 55px;
+    height: 28px;
+
+    background: linear-gradient(
+        135deg,
+        #70db91,
+        #147a49
+    );
+
+    opacity: 0;
+
+    border-radius: 100% 0 100% 0;
+}
+
+/* Left leaf */
+.leaf-left {
+    left: -50px;
+    bottom: 55px;
+
+    transform-origin: right center;
+
+    animation: growLeft 2s ease-out 2.5s forwards;
+}
+
+/* Right leaf */
+.leaf-right {
+    right: -50px;
+    bottom: 100px;
+
+    transform-origin: left center;
+
+    animation: growRight 2s ease-out 2.8s forwards;
+}
+
+/* Left leaf animation */
+@keyframes growLeft {
+    from {
+        opacity: 0;
+        transform: rotate(-50deg) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* Right leaf animation */
+@keyframes growRight {
+    from {
+        opacity: 0;
+        transform: rotate(50deg) scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* Petal container */
+.petals {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    bottom: 160px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Individual petals */
+.petal {
+    position: absolute;
+
+    width: 48px;
+    height: 75px;
+
+    background: linear-gradient(
+        to top,
+        #e84393,
+        #ffb6d5,
+        #ffe1ed
+    );
+
+    border-radius: 50% 50% 45% 45%;
+
+    transform-origin: center bottom;
+
+    opacity: 0;
+
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+
+    animation: bloom 2s ease-out 3s forwards;
+}
+
+/* Arrange the petals */
+.petal-1 {
+    transform: rotate(0deg) translateY(-25px);
+}
+
+.petal-2 {
+    transform: rotate(45deg) translateY(-25px);
+}
+
+.petal-3 {
+    transform: rotate(90deg) translateY(-25px);
+}
+
+.petal-4 {
+    transform: rotate(135deg) translateY(-25px);
+}
+
+.petal-5 {
+    transform: rotate(180deg) translateY(-25px);
+}
+
+.petal-6 {
+    transform: rotate(225deg) translateY(-25px);
+}
+
+.petal-7 {
+    transform: rotate(270deg) translateY(-25px);
+}
+
+.petal-8 {
+    transform: rotate(315deg) translateY(-25px);
+}
+
+/* Bloom animation */
+@keyframes bloom {
+    from {
+        opacity: 0;
+        scale: 0;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* Flower centre */
+.flower-center {
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    background: radial-gradient(
+        circle,
+        #fff6a5,
+        #ffc857,
+        #e99b28
+    );
+
+    border-radius: 50%;
+
+    z-index: 10;
+
+    box-shadow:
+        0 0 10px #ffd166,
+        0 0 25px #ffb703;
+
+    opacity: 0;
+
+    animation: appear 1s ease 4.5s forwards;
+}
+
+/* Centre appearing animation */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Magical glowing stars */
+.garden::before,
+.garden::after {
+    content: "✦  ·  ✧  ·  ✦  ·  ✧";
+
+    position: absolute;
+
+    color: #ffe1f0;
+    font-size: 20px;
+
+    letter-spacing: 20px;
+
+    opacity: 0.7;
+
+    animation: sparkle 3s ease-in-out infinite alternate;
+}
+
+/* Stars on the left */
+.garden::before {
+    top: 20%;
+    left: 5%;
+}
+
+/* Stars on the right */
+.garden::after {
+    right: 5%;
+    bottom: 25%;
+}
+
+/* Sparkling animation */
+@keyframes sparkle {
+    from {
+        opacity: 0.2;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: translateY(-15px);
+    }
+}
